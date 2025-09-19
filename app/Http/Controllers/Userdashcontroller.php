@@ -137,6 +137,8 @@ class Userdashcontroller extends Controller
         }
 
 
+        // for local produtcion save artworks using this
+
         public function storenft(Request $request)
     {
         $user = $this->logged_in_user();
@@ -186,6 +188,62 @@ class Userdashcontroller extends Controller
 
         return redirect()->back()->with('success', 'Artwork uploaded!');
     }
+
+
+
+    // for live production use this to save artworks
+
+    // public function storenft(Request $request)
+        {
+            $user = $this->logged_in_user();
+            $user_funds = Fund::where('userid', $user->id)->first();
+        
+            if ($user_funds->balance < 250) {
+                return redirect()->back()->with('error', 'You need at least 0.1 ETH to create an artwork.');
+            }
+        
+            // Validate the request data
+            $request->validate([
+                'title' => 'required|string',
+                'creator' => 'required|string',
+                'description' => 'nullable|string',
+                'category' => 'required|in:Art,Gaming,Membership,PFPS,Photography,Others',
+                'price' => 'required|numeric',
+                'image' => 'required|image|max:2048',
+            ]);
+        
+            // Handle the image upload using Storage
+            $image = $request->file('image');
+            $imageName = time() . '_' . $image->getClientOriginalName();
+        
+            // Save to custom 'local' disk configured to public_html/nexusassets
+            Storage::disk('local')->putFileAs('', $image, $imageName);
+        
+            // Save the artwork data
+            $artwork = Artwork::create([
+                'user_id' => $user->id,
+                'creator' => $request->creator,
+                'title' => $request->title,
+                'description' => $request->description,
+                'category' => $request->category,
+                'price' => $request->price,
+                'image' => $imageName,
+            ]);
+        
+            // Log the creation transaction
+            Transaction::create([
+                'user_id' => $user->id,
+                'artwork_id' => $artwork->id,
+                'amount' => 0.1, // ETH value equivalent
+                'payment_method' => 'ETH',
+            ]);
+        
+            // Deduct ETH equivalent from user's funds
+            $user_funds->balance -= 250;
+            $user_funds->save();
+        
+            return redirect()->back()->with('success', 'Artwork uploaded!');
+        }
 
 
     public function mycollection() {

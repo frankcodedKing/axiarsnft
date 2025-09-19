@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- saved from url=(0026)https://www.nftaxiars.art/ -->
+<!-- saved from url=(0026)/ -->
 <html lang="en">
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="https://www.nftaxiars.art/_next/static/media/26d4368bf94c0ec4-s.p.woff2" as="font"
+  <link rel="preload" href="/_next/static/media/26d4368bf94c0ec4-s.p.woff2" as="font"
     crossorigin="" type="font/woff2">
 
 
@@ -42,7 +42,7 @@
   <meta name="keywords"
     content="NFT, Non-Fungible Tokens, buy NFTs, sell NFTs, trade NFTs, art NFTs, gaming NFTs, membership NFTs, PFPS NFTs, photography NFTs, NFT marketplace">
 
-  <link rel="icon" href="https://www.nftaxiars.art/favicon.ico" type="image/x-icon" sizes="256x108">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="256x108">
 
   <script src="{{asset('nexusassets/polyfills-42372ed130431b0a.js.download')}}" nomodule=""></script>
 
@@ -341,16 +341,16 @@
             <h4 class="font-bold mb-3 text-lg">Quick Links</h4>
             <ul class="flex flex-col gap-[1rem]">
               
-              <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="https://www.nftaxiars.art/terms">terms
+              <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="/terms">terms
                   and conditions</a></li>
-              <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="https://www.nftaxiars.art/">All</a>
+              <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="/">All</a>
               </li>
-              <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="https://www.nftaxiars.art/art">Art</a>
-              </li>
+              <!-- <li><a class="text-[.8rem] font-semibold hover:text-blue-400" href="/art">Art</a>
+              </li> -->
               <li><a class="text-[.8rem] font-semibold hover:text-blue-400"
                   href="/gamingcollection">Gaming</a></li>
               <li><a class="text-[.8rem] font-semibold hover:text-blue-400"
-                  href="https://www.nftaxiars.art/membershipcollection">Membership</a></li>
+                  href="/membershipcollection">Membership</a></li>
               <li><a class="text-[.8rem] font-semibold hover:text-blue-400"
                   href="/pfpscollection">PFPS</a></li>
               <li><a class="text-[.8rem] font-semibold hover:text-blue-400"
@@ -361,12 +361,12 @@
           </div>
           <div class="hidden lg:block">
             <h4 class="font-bold mb-3 text-lg">Account</h4><a class="text-sm text-blue-400 hover:text-blue-600"
-              href="https://www.nftaxiars.art/login">Login</a>
+              href="/login">Login</a>
           </div>
         </div>
       </div>
       <div class="lg:hidden mt-6"><a class="block text-center text-blue-400 hover:text-blue-600"
-          href="https://www.nftaxiars.art/login">Login</a></div>
+          href="/login">Login</a></div>
     </div>
     <div class="border-t border-gray-600 pt-6 mt-6">
       <div class="text-center text-sm text-gray-400">
